@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  waha:
+    image: devlikeapro/waha
+    container_name: waha
+    ports:
+      - "3000:3000"
+    environment:
+      # Sets your permanent API authentication key
+      - WAHA_API_KEY=my_secure_permanent_key
+      # Keeps local sessions active across restarts
+      - WHATSAPP_DEFAULT_SESSION_STORAGE=local
+    volumes:
+      # Saves session tokens, media, and data to your host machine
+      - waha_data:/app/.waha/core/data
+    restart: unless-stopped
+
+volumes:
+  waha_data:
