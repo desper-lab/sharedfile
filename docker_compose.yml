@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  hfs:
+    image: reiner/hfs
+    container_name: simple-hfs-server
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ${HOME}/hfs-storage/files:/files
+      - ${HOME}/hfs-storage/data:/data
+    environment:
+      PUID: 1000
+      PGID: 1000
